@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PsychoMind Pro</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background:#020617;
+  color:#e2e8f0;
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  padding:15px 50px;
+  background:rgba(2,6,23,0.7);
+  backdrop-filter:blur(12px);
+  z-index:1000;
+}
+
+nav h1{
+  color:#38bdf8;
+}
+
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav ul li{
+  cursor:pointer;
+  position:relative;
+}
+
+nav ul li::after{
+  content:'';
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:#38bdf8;
+  bottom:-5px;
+  left:0;
+  transition:0.3s;
+}
+
+nav ul li:hover::after{
+  width:100%;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#020617,#0f172a);
+}
+
+.hero h2{
+  font-size:3.5rem;
+}
+
+.typing{
+  color:#38bdf8;
+  margin-top:10px;
+}
+
+/* SECTION */
+section{
+  padding:120px 40px;
+  max-width:1100px;
+  margin:auto;
+}
+
+/* CARD */
+.card{
+  background:rgba(30,41,59,0.6);
+  padding:30px;
+  margin-bottom:40px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  transition:0.4s;
+  opacity:0;
+  transform:translateY(50px);
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  transform:scale(1.03);
+  background:rgba(51,65,85,0.8);
+}
+
+.card h3{
+  color:#38bdf8;
+  margin-bottom:10px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  background:#020617;
+}
+
+/* SCROLL BAR */
+::-webkit-scrollbar{
+  width:8px;
+}
+::-webkit-scrollbar-thumb{
+  background:#38bdf8;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>PsychoMind</h1>
+<ul>
+<li onclick="go('home')">Home</li>
+<li onclick="go('content')">Knowledge</li>
+<li onclick="go('footer')">Contact</li>
+</ul>
+</nav>
+
+<div class="hero" id="home">
+<h2>Explore the Human Mind</h2>
+<p class="typing" id="typing"></p>
+</div>
+
+<section id="content">
+
+<div class="card"><h3>1. Subconscious Mind</h3>
+<p>The subconscious mind silently controls behavior, emotions, and reactions. It stores patterns built from repetition. Every habit you form becomes deeply wired here, shaping your personality over time.</p></div>
+
+<div class="card"><h3>2. Cognitive Bias</h3>
+<p>Humans rely on shortcuts to think quickly, but these biases distort reality. They influence decisions without awareness, often leading to incorrect judgments or assumptions.</p></div>
+
+<div class="card"><h3>3. Emotional Intelligence</h3>
+<p>Understanding emotions improves relationships and decision-making. People with strong emotional intelligence can manage stress, read others, and respond wisely.</p></div>
+
+<div class="card"><h3>4. Habit Formation</h3>
+<p>Habits are loops of cue, action, and reward. Breaking bad habits requires replacing the routine, not just stopping it. Consistency is the key.</p></div>
+
+<div class="card"><h3>5. Social Influence</h3>
+<p>Humans adapt to groups naturally. Social pressure can change beliefs and actions. Awareness helps maintain individuality.</p></div>
+
+<div class="card"><h3>6. Fear Response</h3>
+<p>Fear triggers survival instincts. Controlled fear motivates growth, but uncontrolled fear limits potential.</p></div>
+
+<div class="card"><h3>7. Memory System</h3>
+<p>Memory is flexible, not perfect. It reshapes experiences each time we recall them, which affects how we see reality.</p></div>
+
+<div class="card"><h3>8. Growth Mindset</h3>
+<p>A growth mindset encourages learning and resilience. It helps you see failures as opportunities to improve.</p></div>
+
+</section>
+
+<footer id="footer">
+<p>🚀 Built by You | PsychoMind Pro</p>
+</footer>
+
+<script>
+
+/* SMOOTH SCROLL */
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* SCROLL ANIMATION */
+let cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+let top=card.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+card.classList.add('show');
+}
+});
+});
+
+/* TYPING EFFECT */
+let text="Unlock secrets of psychology, behavior, and the human brain...";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+
+</script>
+
+</body>
+</html>
